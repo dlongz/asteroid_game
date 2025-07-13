@@ -1,5 +1,6 @@
 import pygame
 from constants import *
+from player import Player
 
 '''
 Video games are generally built using a game loop.
@@ -18,14 +19,15 @@ def main():
     dt = 0
     
     screen = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT))
-    
+    player = Player((SCREEN_WIDTH/2),(SCREEN_HEIGHT/2))
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         screen.fill((0, 0, 0))  # Fill the screen with black
-        pygame.display.flip()
+        player.draw(screen)
         dt = (clock.tick(60))/1000
+        pygame.display.flip()
     
     
 
