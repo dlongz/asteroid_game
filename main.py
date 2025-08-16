@@ -1,3 +1,4 @@
+import sys
 import pygame
 from constants import *
 from player import Player
@@ -40,18 +41,23 @@ def main():
             if event.type == pygame.QUIT:
                 return
             
-        screen.fill((0, 0, 0))  # Fill the screen with black
-        dt = (clock.tick(60))/1000
         
         
         # player.update(dt)
         updatable.update(dt)
+        
+        for asteroid in asteroids:
+            if asteroid.collision(player):
+                sys.exit("Game Over!")
+        
+        screen.fill((0, 0, 0))  # Fill the screen with black
         
         # player.draw(screen)
         for player in drawable:
             player.draw(screen)
         
         pygame.display.flip()
+        dt = (clock.tick(60))/1000
     
     
 
